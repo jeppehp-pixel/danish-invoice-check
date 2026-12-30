@@ -1,0 +1,32 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "danish-invoice-check"
+version = "0.1.0"
+description = "Check Danish PDF invoices for duplicates, VAT errors and changed bank details"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+keywords = ["invoice", "denmark", "vat", "fraud-detection", "accounts-payable"]
+dependencies = ["pypdf>=4.0"]
+
+[project.optional-dependencies]
+dev = ["pytest", "reportlab", "ruff"]
+
+[project.scripts]
+invoice-check = "danish_invoice_check.cli:main"
+
+[project.urls]
+Repository = "https://github.com/jeppehp-pixel/danish-invoice-check"
+Issues = "https://github.com/jeppehp-pixel/danish-invoice-check/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/danish_invoice_check"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
