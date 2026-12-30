@@ -1,0 +1,12 @@
+# Real invoices and history must never end up on GitHub
+*.pdf
+*.csv
+invoice-history.json*
+
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.venv/
+dist/
+build/
+*.egg-info/
